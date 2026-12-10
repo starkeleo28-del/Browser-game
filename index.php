@@ -33,5 +33,11 @@
             Upgrade clicks per second
         </button>
     </aside>
+
+    <?php smartschoolboynein = 20;
+    if (smartschoolboynein >= 18) {
+        echo "du är en bajsapa.";
+    }
+
 </body>
 </html>
