@@ -8,20 +8,18 @@ $rätt_lösenord = "ABC123_"; // Definierar rätt lösenord.
 
 if(isset($_SESSION["logged_in"])) {
     echo "Du är inloggad.";
-
-
-} else{
-    if(isset($_GET["password"])){ // Ser om "password"-nyckeln är definieringen.
-if($inmatat_lösenord == $rätt_lösenord) {
-    $_SESSION["logged_in"] = true;// Jämför variablerna
-    // Loggar in användaren
-    else{
-    echo"Fel lösenord."; // Berättar att lösenordet är fel.
+} else {
+    if(isset($_GET["password"])) { // Ser om "password"-nyckeln är definieringen.
+        if($inmatat_lösenord == $rätt_lösenord) {
+            $_SESSION["logged_in"] = true;// Jämför variablerna
+            // Loggar in användaren
+            
+        }else{
+            echo"Fel lösenord."; // Berättar att lösenordet är fel.
+        }
+    }else{
+        echo "Vänligen skriv ditt lösenord.";
     }
-}else{
-    echo "Vänligen skriv ditt lösenord.";
-}
-}
 }
 ?>
 
