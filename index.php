@@ -2,28 +2,7 @@
 
 session_start();
 
-$namn ="";
 
-$inmatat_lösenord = $_GET["password"]; // Användarens inmatning.
-$rätt_lösenord = "ABC123_"; // Definierar rätt lösenord.
-$namn = $_GET["name"];
-if(isset($_SESSION["logged_in"])) {
-    $namn = $_SESSION["name"];
-    echo "Välkommen $namn.";
-} else {
-    if(isset($_GET["password"])) { // Ser om "password"-nyckeln är definieringen.
-        if($inmatat_lösenord == $rätt_lösenord) {
-            $_SESSION["logged_in"] = true;// Jämför variablerna
-           $_SESSION["name"] = $namn;
-            // Loggar in användaren
-            
-        }else{
-            echo"Fel lösenord."; // Berättar att lösenordet är fel.
-        }
-    }else{
-        echo "Vänligen skriv ditt lösenord.";
-    }
-}
 ?>
 
 <!DOCTYPE html>
