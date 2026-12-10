@@ -71,4 +71,11 @@ if(isset($_SESSION["logged_in"])) {
 ?>
 
 </body>
+<?php if(!isset($_SESSION["logged_in"])): ?>
+    <form action="index.php" method="POST">
+        <input type="text" name="username">
+        <input type="password" name="password">
+        <button type="submit">LOGGA IN</button>
+</form>
+<?php endif; ?>
 </html>
