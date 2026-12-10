@@ -1,7 +1,20 @@
 <?php
 
 session_start();
+$correctPassword = "ABC123_";
 
+if($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = $_POST["username"];
+    $password = $_POST["password"];
+    if($password == $correctPassword){
+$_SESSION["logged_in"] = true;
+$_SESSION["username"] = $username;
+    }
+    }
+
+    if(isset($_SESSION["logged_in"])) {
+        $username = $_SESSION["username"];
+    }
 
 ?>
 
@@ -40,7 +53,18 @@ session_start();
             Upgrade clicks per second
         </button>
     </aside>
-
+<?php if(isset($_SESSION["logged_in"])): ?>
+    <h1>
+        välkommen, <?php echo $username; ?>
+    </h1>
+    <?php endif; ?>
+    <?php if(!isset($_SESSION["logged_in"])): ?>
+    <form action="index.php" method="POST">
+        <input type="text" name="username">
+        <input type="password" name="password">
+        <button type="submit">LOGGA IN</button>
+</form>
+<?php endif; ?>
     <?php $smartschoolboynein = 20;
     if ($smartschoolboynein >= 18) {
         echo "du är en bajsapa.";
@@ -50,11 +74,5 @@ session_start();
 ?>
 
 </body>
-<?php if(!isset($_SESSION["logged_in"])): ?>
-    <form action="index.php" method="POST">
-        <input type="text" name="username">
-        <input type="password" name="password">
-        <button type="submit">LOGGA IN</button>
-</form>
-<?php endif; ?>
+
 </html>
