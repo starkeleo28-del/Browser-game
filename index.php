@@ -1,3 +1,15 @@
+<?php
+
+$namn = 
+$inmatat_lösenord = $_GET["password"];
+$rätt_lösenord = "ABC123_";
+if($inmatat_lösenord == $rätt_lösenord) {
+    // Loggar in användaren
+    echo "Du har loggat in.";
+} else{
+    echo"Fel lösenord.";
+}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,10 +46,13 @@
         </button>
     </aside>
 
-    <?php smartschoolboynein = 20;
-    if (smartschoolboynein >= 18) {
+    <?php $smartschoolboynein = 20;
+    if ($smartschoolboynein >= 18) {
         echo "du är en bajsapa.";
+    }else{
+        echo "du är inte en bajsapa.";
     }
+
 
 </body>
 </html>
