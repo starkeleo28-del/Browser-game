@@ -1,6 +1,5 @@
 <?php
 
-$namn = 
 $inmatat_lösenord = $_GET["password"];
 $rätt_lösenord = "ABC123_";
 if($inmatat_lösenord == $rätt_lösenord) {
@@ -9,6 +8,7 @@ if($inmatat_lösenord == $rätt_lösenord) {
 } else{
     echo"Fel lösenord.";
 }
+?>
 
 <!DOCTYPE html>
 <html lang="en">
