@@ -2,13 +2,16 @@
 
 session_start();
 $correctPassword = "ABC123_";
-
+$message = "";
 if($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST["username"];
     $password = $_POST["password"];
     if($password == $correctPassword){
 $_SESSION["logged_in"] = true;
 $_SESSION["username"] = $username;
+$message = "Du loggade in.";
+    }else{
+        $message = "fel lösenord.";
     }
     }
 
@@ -72,7 +75,7 @@ $_SESSION["username"] = $username;
         echo "du är inte en bajsapa.";
     }
 ?>
-
+<?php echo $message; ?>
 </body>
 
 </html>
