@@ -52,7 +52,7 @@ if($inmatat_lösenord == $rätt_lösenord) {
     }else{
         echo "du är inte en bajsapa.";
     }
-
+?>
 
 </body>
 </html>
