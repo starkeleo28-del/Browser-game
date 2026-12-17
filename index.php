@@ -1,5 +1,7 @@
 <?php
-
+$conn = new mysqli("localhost", "elliot", "ABC123_", "store");
+$sql "INSERT INTO users(username, password)
+VALUES ('leo_1', 'leo_1')";
 session_start();
 $correctPassword = "ABC123_";
 $message = "";
