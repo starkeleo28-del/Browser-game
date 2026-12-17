@@ -3,24 +3,7 @@ $conn = new mysqli("localhost", "elliot", "ABC123_", "store");
 $sql "INSERT INTO users(username, password)
 VALUES ('leo_1', 'leo_1')";
 session_start();
-$correctPassword = "ABC123_";
-$message = "";
-if($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = $_POST["username"];
-    $password = $_POST["password"];
-    if($password == $correctPassword){
-$_SESSION["logged_in"] = true;
-$_SESSION["username"] = $username;
-$message = "Du loggade in.";
-    }else{
-        $message = "fel lösenord.";
-    }
-    }
-
-    if(isset($_SESSION["logged_in"])) {
-        $username = $_SESSION["username"];
-    }
-
+$conn->query($sql);
 ?>
 
 <!DOCTYPE html>
@@ -34,6 +17,11 @@ $message = "Du loggade in.";
 
 </head>
 <body>
+    <form action="index.php" method="POST">
+        <input type="text" name="username"placeholder="username">
+        <input type="password" name="password" placeholder="password">
+        <button type="submit">REGISTER</button>
+</form>
     <p>Points: <span id="points">0</span></p>
   
 
@@ -58,26 +46,17 @@ $message = "Du loggade in.";
             Upgrade clicks per second
         </button>
     </aside>
-<?php if(isset($_SESSION["logged_in"])): ?>
+
     <h1>
         välkommen, <?php echo $username; ?>
     </h1>
-    <?php endif; ?>
-    <?php if(!isset($_SESSION["logged_in"])): ?>
+   
     <form action="index.php" method="POST">
         <input type="text" name="username">
         <input type="password" name="password">
         <button type="submit">LOGGA IN</button>
 </form>
-<?php endif; ?>
-    <?php $smartschoolboynein = 20;
-    if ($smartschoolboynein >= 18) {
-        echo "du är en bajsapa.";
-    }else{
-        echo "du är inte en bajsapa.";
-    }
-?>
-<?php echo $message; ?>
+
 </body>
 
 </html>
