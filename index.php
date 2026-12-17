@@ -1,8 +1,7 @@
 <?php
 $conn = new mysqli("localhost", "elliot", "ABC123_", "store");
-$sql "INSERT INTO users(username, password)
+$sql "INSERT INTO users(name, password)
 VALUES ('leo_1', 'leo_1')";
-session_start();
 $conn->query($sql);
 ?>
 

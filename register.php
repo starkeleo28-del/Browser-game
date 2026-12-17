@@ -1,0 +1,67 @@
+<?php
+$conn = new mysqli("localhost", "elliot", "ABC123_", "store");
+$sql "INSERT INTO users(name, password)
+VALUES ('leo_1', 'leo_1')";
+$conn->query($sql);
+if($_SERVER["REQUEST_METHOD"]==="POST") {
+    $username = $_POST["username"];
+    $password = $_POST["password"];
+   $sql = "INSERT_INTO users (username, password) 
+    VALUES ('$username', ' $password')";
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src ="logic.js" defer></script> 
+
+</head>
+<body>
+    <form action="index.php" method="POST">
+        <input type="text" name="username"placeholder="username">
+        <input type="password" name="password" placeholder="password">
+        <button type="submit">REGISTER</button>
+</form>
+    <p>Points: <span id="points">0</span></p>
+  
+
+    <img id="click" src="https://i1.sndcdn.com/artworks-gH94b9xbnZlh5baH-kynzaw-t1080x1080.jpg" alt="click">
+    <img id="click2" src="https://static.vecteezy.com/system/resources/thumbnails/055/608/060/small/cursor-icon-pointer-cursor-finger-pointer-clicking-mouse-cursor-png.png" alt="">
+    <div></div>
+    <audio id="mouseclick" src="https://cdn.pixabay.com/download/audio/2026/02/09/audio_e7f34e8398.mp3?filename=soundreality-sound-of-mouse-click-4-478760.mp3"></audio>
+
+    <aside id="upgradeBar">
+        <h2>Upgrades</h2>
+
+        <p class="upgradeStat">Points per click: <span id="pointsPerClick">1</span></p>
+        <p class="upgradeStat">Clicks per second: <span id="clicksPerSecond">0</span></p>
+        <p class="upgradeStat">Upgrade cost: <span id="upgradecost">20</span></p>
+        <progress id="upgradeCostBar" value="0" max="20"></progress>
+
+        <button id="pointUpgrade" type="button">
+            Upgrade points per click
+        </button>
+
+        <button id="secondUpgrade" type="button">
+            Upgrade clicks per second
+        </button>
+    </aside>
+
+    <h1>
+        välkommen, <?php echo $username; ?>
+    </h1>
+   
+    <form action="index.php" method="POST">
+        <input type="text" name="username">
+        <input type="password" name="password">
+        <button type="submit">REGISTER</button>
+</form>
+
+</body>
+
+</html>
